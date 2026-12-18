@@ -1,0 +1,54 @@
+name: spotly-portfolio
+
+services:
+  mysql:
+    image: mysql:8.4
+    ports:
+      - "127.0.0.1:23306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: ${PORTFOLIO_MYSQL_ROOT_PASSWORD:?Set PORTFOLIO_MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: spotly_fixture
+      MYSQL_USER: spotly
+      MYSQL_PASSWORD: ${SPOTLY_DB_PASSWORD:?Set SPOTLY_DB_PASSWORD}
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          MYSQL_PWD="$${MYSQL_PASSWORD}" mysql --protocol=TCP --host=127.0.0.1
+          --user="$${MYSQL_USER}" --database="$${MYSQL_DATABASE}" --execute='SELECT 1'
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 25s
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports:
+      - "127.0.0.1:26379:6379"
+    tmpfs:
+      - /data
+
+  postgres:
+    image: ${PORTFOLIO_POSTGRES_IMAGE:-postgis/postgis:17-3.5}
+    platform: ${PORTFOLIO_POSTGRES_PLATFORM:-linux/amd64}
+    ports:
+      - "127.0.0.1:35432:5432"
+    environment:
+      POSTGRES_DB: spotly_fixture
+      POSTGRES_PASSWORD: ${SPOTLY_EVENT_DB_PASSWORD:?Set SPOTLY_EVENT_DB_PASSWORD}
+    volumes:
+      - postgres-local-data:/var/lib/postgresql/data
+      - ./postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          PGPASSWORD="$${POSTGRES_PASSWORD}" psql --host=127.0.0.1 --username=spotly
+          --dbname="$${POSTGRES_DB}" --no-password --command='SELECT 1'
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 15s
+
+volumes:
+  postgres-local-data: {}

@@ -1,0 +1,77 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.13'
+}
+
+group = 'kr.spotly'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'redis.clients:jedis'
+    implementation 'org.flywaydb:flyway-core'
+    runtimeOnly 'org.flywaydb:flyway-mysql'
+    runtimeOnly 'org.flywaydb:flyway-database-postgresql'
+    runtimeOnly 'com.mysql:mysql-connector-j'
+    runtimeOnly 'org.postgresql:postgresql'
+
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
+    annotationProcessor 'org.projectlombok:lombok'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.testcontainers:junit-jupiter'
+    testImplementation 'org.testcontainers:mysql'
+    testImplementation 'org.testcontainers:postgresql'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+springBoot {
+    mainClass = 'kr.spotly.SpotlyApplication'
+}
+
+tasks.register('importLegacyEvents', JavaExec) {
+    group = 'application'
+    description = '구버전 MySQL 행사와 출처를 준비된 PostgreSQL에 명시적으로 가져온다.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'kr.spotly.maintenance.LegacyEventImport'
+}
+
+tasks.register('syncJiraApproval', JavaExec) {
+    group = 'application'
+    description = 'Jira 이슈 하나의 현재 승인을 읽어 로컬 MySQL에 반영하고 작업 수를 확인한다.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'kr.spotly.maintenance.JiraApprovalImport'
+}
+
+tasks.register('inspectSeoulCulturePage', JavaExec) {
+    group = 'verification'
+    description = '저장한 서울시 문화행사 응답과 확인된 원문 목록으로 수집 계약을 점검한다.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'kr.spotly.collector.seoul.InspectSeoulCulturePage'
+}
+
+tasks.register('collectSeoulCulture', JavaExec) {
+    group = 'application'
+    description = '서울시 문화행사를 수집하거나, 실행별 보류 내역을 조회하고 선택한 원문을 다시 수집한다.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'kr.spotly.maintenance.CollectSeoulCulture'
+}

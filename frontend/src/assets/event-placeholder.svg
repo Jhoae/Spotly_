@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Spotly 문화행사">
+  <rect width="640" height="400" fill="#f8edda"/>
+  <circle cx="322" cy="161" r="100" fill="#ed7352"/>
+  <path d="M0 240Q160 146 320 240T640 240V400H0Z" fill="#8cb09a"/>
+  <path d="M0 285Q160 375 320 279T640 279V400H0Z" fill="#184d3d"/>
+  <path d="M0 360Q160 240 320 341T640 330V400H0Z" fill="#10382d"/>
+  <path d="M131 80q0 32 32 32-32 0-32 32 0-32-32-32 32 0 32-32M494 130q0 21 21 21-21 0-21 21 0-21-21-21 21 0 21-21" fill="#184d3d"/>
+</svg>

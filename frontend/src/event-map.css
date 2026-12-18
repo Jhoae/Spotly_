@@ -1,0 +1,190 @@
+.venue-explorer {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.45fr);
+  border: 1px solid var(--edge);
+  background: #fffefa;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.venue-sidebar {
+  border-right: 1px solid var(--edge);
+}
+.venue-summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 16px 18px;
+}
+.venue-summary span,
+.venue-list small {
+  color: var(--sub);
+  font-size: 0.82rem;
+}
+.venue-list {
+  max-height: 440px;
+  overflow-y: auto;
+}
+.visitor .venue-list button {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 16px;
+  border: 0;
+  border-top: 1px solid var(--edge);
+  border-radius: 0;
+}
+.venue-list strong {
+  font-size: 0.96rem;
+}
+.venue-list small {
+  display: block;
+  margin-top: 4px;
+}
+.venue-number,
+.venue-pin-face {
+  background: var(--forest);
+  color: white;
+  text-align: center;
+  font-weight: 750;
+}
+.venue-number {
+  flex: 0 0 auto;
+  min-width: 24px;
+  border-radius: 8px;
+  padding: 2px 4px;
+  font-size: 0.76rem;
+}
+.venue-list button[aria-pressed='true'] .venue-number {
+  background: var(--coral);
+}
+.street-shell {
+  isolation: isolate;
+  position: relative;
+}
+.street-map {
+  width: 100%;
+  height: clamp(350px, 48vh, 520px);
+  background: #eae8de;
+  font-family: inherit;
+}
+.visitor .street-map img.leaflet-tile {
+  max-width: none;
+}
+.visitor .map-fit,
+.map-error {
+  position: absolute;
+  z-index: 1000;
+  top: 12px;
+  left: 12px;
+  background: #fffefa;
+  border: 1px solid #c6cec4;
+  box-shadow: 0 2px 8px #263e2f26;
+  border-radius: 9px;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+.map-error {
+  top: auto;
+  bottom: 30px;
+  max-width: calc(100% - 75px);
+  padding: 6px 10px;
+}
+.venue-pin {
+  background: transparent;
+  border: 0;
+}
+.venue-pin-face {
+  display: grid;
+  place-items: center;
+  height: 30px;
+  min-width: 30px;
+  border-radius: 14px;
+  border: 2px solid white;
+  box-shadow: 0 1px 5px #12291b66;
+  position: relative;
+  font:
+    700 14px/1 system-ui,
+    sans-serif;
+}
+.venue-pin-face::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: calc(50% - 6px);
+  border: 6px solid transparent;
+  border-bottom: 0;
+  border-top-color: var(--forest);
+}
+.visitor .venue-pin[aria-pressed] {
+  border: none;
+  background: transparent;
+}
+.venue-pin[aria-pressed='true'] .venue-pin-face {
+  background: var(--coral);
+}
+.venue-pin[aria-pressed='true'] .venue-pin-face::after {
+  border-top-color: var(--coral);
+}
+.venue-detail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 15px 18px;
+}
+.venue-detail select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+.venue-detail > a {
+  flex-shrink: 0;
+}
+@media (max-width: 700px) {
+  .venue-explorer {
+    display: flex;
+    flex-direction: column;
+  }
+  .venue-canvas {
+    order: -1;
+  }
+  .venue-sidebar {
+    border: 0;
+    border-top: 1px solid var(--edge);
+  }
+  .venue-list {
+    max-height: 320px;
+  }
+  .street-map {
+    height: clamp(280px, 42svh, 380px);
+  }
+  .venue-detail {
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+}
+.map-origin {
+  position: absolute;
+  z-index: 450;
+  right: 12px;
+  top: 12px;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  background: #fffefa;
+  border-radius: 6px;
+  box-shadow: 0 1px 5px #263e2f29;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+.map-origin::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  background: #276fba;
+  border-radius: 50%;
+}

@@ -1,0 +1,16 @@
+// 후보의 제품 클래스에 운영 사본의 PR 검증기만 연결한다.
+gradle.projectsEvaluated {
+    def project = gradle.rootProject
+    def probe = project.sourceSets.create('prRisk')
+    probe.java.setSrcDirs([project.property('riskSources')])
+    probe.java.include('PrRiskProbe.java')
+    probe.compileClasspath = project.sourceSets.main.output + project.configurations.testCompileClasspath
+    probe.runtimeClasspath = probe.output + project.sourceSets.main.output + project.configurations.testRuntimeClasspath
+    project.tasks.register('prRiskProbe', Test) {
+        dependsOn probe.classesTaskName
+        testClassesDirs = probe.output.classesDirs
+        classpath = probe.runtimeClasspath
+        reports.junitXml.outputLocation.set(project.file(project.property('riskReport')))
+        useJUnitPlatform()
+    }
+}
